@@ -1,0 +1,555 @@
+[gd_scene format=3 uid="uid://id6hljf5ohup"]
+
+[ext_resource type="LabelSettings" path="res://ui/hud_label.tres" id="1_r"]
+[ext_resource type="Script" uid="uid://t2d7anag5nfp" path="res://scripts/game.gd" id="2_r"]
+[ext_resource type="Texture2D" uid="uid://dllxxu3a2r6i1" path="res://sprites/bg/sky.aseprite" id="3_r"]
+[ext_resource type="Texture2D" uid="uid://bjwj30in2qx1y" path="res://sprites/bg/mountains.aseprite" id="4_r"]
+[ext_resource type="Texture2D" uid="uid://dxwg2jdulyoea" path="res://sprites/bg/hills.aseprite" id="5_r"]
+[ext_resource type="Script" uid="uid://b1llt10ykg6of" path="res://scripts/ground.gd" id="6_r"]
+[ext_resource type="Script" uid="uid://c7ialdvno2ywk" path="res://scripts/surface_zone.gd" id="7_r"]
+[ext_resource type="Texture2D" uid="uid://cngwac3eguadh" path="res://sprites/village/house_b.aseprite" id="8_r"]
+[ext_resource type="Texture2D" uid="uid://j7y35oj18age" path="res://sprites/village/house_a.aseprite" id="9_r"]
+[ext_resource type="Texture2D" uid="uid://cvs8bdnovx2rr" path="res://sprites/props/goal_flag.aseprite" id="10_r"]
+[ext_resource type="SpriteFrames" uid="uid://dsbq5nctpl65u" path="res://sprites/village/kid_blue.aseprite" id="11_r"]
+[ext_resource type="SpriteFrames" uid="uid://cgedufgveern8" path="res://sprites/village/kid_green.aseprite" id="12_r"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/drift.tscn" id="13_r"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/snowman.tscn" id="14_r"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/fence.tscn" id="15_r"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/rock.tscn" id="16_r"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/pine_small.tscn" id="17_r"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/coal.tscn" id="18_r"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/log_bridge.tscn" id="19_r"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/carrot.tscn" id="20_r"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/pine_big.tscn" id="21_r"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/bucket.tscn" id="22_r"]
+[ext_resource type="Script" uid="uid://dhfo0p8ektjme" path="res://scripts/snowball.gd" id="23_r"]
+[ext_resource type="Script" uid="uid://dx75xq7rirlij" path="res://scripts/snowman_head.gd" id="24_r"]
+[ext_resource type="Script" uid="uid://vwf707s52oxl" path="res://scripts/fx.gd" id="25_r"]
+[ext_resource type="Script" uid="uid://dlp20lh5g0qk8" path="res://scripts/follow_camera.gd" id="26_r"]
+[ext_resource type="AudioStream" uid="uid://direwt51nse0v" path="res://assets/bgm/snowball_bgm.ogg" id="27_r"]
+[ext_resource type="AudioStream" uid="uid://cdw551psjo00r" path="res://assets/sfx/jump.ogg" id="28_r"]
+[ext_resource type="AudioStream" uid="uid://6ddij0qik87b" path="res://assets/sfx/smash.ogg" id="29_r"]
+[ext_resource type="AudioStream" uid="uid://b38kmgdxnro54" path="res://assets/sfx/bonk.ogg" id="30_r"]
+[ext_resource type="AudioStream" uid="uid://dvkmbkhjww7dx" path="res://assets/sfx/collect.ogg" id="31_r"]
+[ext_resource type="AudioStream" uid="uid://bcbt5jnqkbfsj" path="res://assets/sfx/absorb.ogg" id="32_r"]
+[ext_resource type="AudioStream" uid="uid://bia4eu76cl7o1" path="res://assets/sfx/goal.ogg" id="33_r"]
+[ext_resource type="Texture2D" uid="uid://d1trwaoqeqvob" path="res://sprites/items/coal.aseprite" id="34_r"]
+[ext_resource type="Texture2D" uid="uid://dxmnmfiweo0ww" path="res://sprites/items/carrot.aseprite" id="35_r"]
+[ext_resource type="Texture2D" uid="uid://bvn0j0ahhq615" path="res://sprites/items/bucket.aseprite" id="36_r"]
+
+[sub_resource type="StyleBoxFlat" id="result_box"]
+bg_color = Color(0.157, 0.114, 0.165, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.98, 0.92, 0.9, 1)
+
+[node name="Main" type="Node2D" unique_id=1022639145]
+script = ExtResource("2_r")
+
+[node name="Sky" type="CanvasLayer" parent="." unique_id=569030347]
+layer = -10
+
+[node name="Art" type="Sprite2D" parent="Sky" unique_id=2126369619]
+texture = ExtResource("3_r")
+centered = false
+
+[node name="Mountains" type="Parallax2D" parent="." unique_id=1344081236]
+scroll_scale = Vector2(0.05, 0)
+repeat_size = Vector2(768, 0)
+repeat_times = 2
+
+[node name="Art" type="Sprite2D" parent="Mountains" unique_id=1805003135]
+position = Vector2(0, 46)
+texture = ExtResource("4_r")
+centered = false
+
+[node name="Hills" type="Parallax2D" parent="." unique_id=1477042714]
+scroll_scale = Vector2(0.18, 0)
+repeat_size = Vector2(768, 0)
+repeat_times = 2
+
+[node name="Art" type="Sprite2D" parent="Hills" unique_id=296551654]
+position = Vector2(0, 92)
+texture = ExtResource("5_r")
+centered = false
+
+[node name="World" type="Node2D" parent="." unique_id=1605445365]
+
+[node name="Ground" type="Node2D" parent="World" unique_id=2003897262]
+script = ExtResource("6_r")
+
+[node name="Surface" type="Line2D" parent="World/Ground" unique_id=2006963850]
+points = PackedVector2Array(-400, 0, -384, 0, -368, 0, -352, 0, -336, 0, -320, 0, -304, 0, -288, 0, -272, 0, -256, 0, -240, 0, -224, 0, -208, 0, -192, 0, -176, 0, -160, 0, -144, 0, -128, 0, -112, 0, -96, 0, -80, 0, -64, 0, -48, 0, -32, 0, -16, 0, 0, 0, 16, 0, 32, 0, 48, 0, 64, 0, 80, 0, 96, 0, 112, 0, 128, 0.4, 144, 1.6, 160, 3.8, 176, 6.8, 192, 10.2, 208, 13.8, 224, 17.3, 240, 20.8, 256, 24.3, 272, 27.8, 288, 31.3, 304, 34.9, 320, 38.4, 336, 41.9, 352, 45.4, 368, 48.9, 384, 52.5, 400, 56, 416, 59.5, 432, 63, 448, 66.5, 464, 70.1, 480, 73.6, 496, 77.1, 512, 80.6, 528, 84.1, 544, 87.7, 560, 91.2, 576, 94.7, 592, 98.2, 608, 101.7, 624, 105.3, 640, 108.8, 656, 112.3, 672, 115.8, 688, 119.3, 704, 122.9, 720, 126.4, 736, 130.2, 752, 134.4, 768, 138.8, 784, 143.6, 800, 148.3, 816, 153.1, 832, 157.9, 848, 162.8, 864, 167.6, 880, 172.4, 896, 177.2, 912, 182, 928, 186.8, 944, 191.6, 960, 196.4, 976, 201.2, 992, 206, 1008, 210.7, 1024, 215.4, 1040, 219.7, 1056, 223.4, 1072, 226.7, 1088, 229.6, 1104, 232.5, 1120, 235.4, 1136, 238.3, 1152, 241.2, 1168, 244, 1184, 246.9, 1200, 249.8, 1216, 252.4, 1232, 254.2, 1248, 254.3, 1264, 252.6, 1280, 251.1, 1296, 253.4, 1312, 260, 1328, 267.7, 1344, 273.9, 1360, 278.1, 1376, 281.4, 1392, 284.4, 1408, 287.2, 1424, 290.1, 1440, 293, 1456, 295.9, 1472, 298.8, 1488, 301.6, 1504, 304.5, 1520, 307.5, 1536, 310.9, 1552, 314.8, 1568, 319.4, 1584, 324.3, 1600, 329.4, 1616, 334.6, 1632, 339.7, 1648, 344.8, 1664, 349.9, 1680, 355, 1696, 360.2, 1712, 365.3, 1728, 370.4, 1744, 375.5, 1760, 380.6, 1776, 385.8, 1792, 390.9, 1808, 396, 1824, 401.1, 1840, 406.2, 1856, 411.4, 1872, 416.5, 1888, 421.6, 1904, 426.7, 1920, 431.8, 1936, 437, 1952, 442.1, 1968, 447.2, 1984, 452.3, 2000, 457.4, 2016, 462.6, 2032, 467.7, 2048, 472.8, 2064, 477.9, 2080, 483, 2096, 488.2, 2112, 493.3, 2128, 498.4, 2144, 503.5, 2160, 508.6, 2176, 513.8, 2192, 518.9, 2208, 524, 2224, 529.1, 2240, 534.2, 2256, 539.4, 2272, 544.5, 2288, 549.6, 2304, 554.7, 2320, 559.7, 2336, 564.1, 2352, 567.7, 2368, 570.5, 2384, 572.6, 2400, 574.5, 2416, 576.5, 2432, 578.4, 2448, 580.3, 2464, 582.2, 2480, 584.1, 2496, 586, 2512, 587.8, 2528, 589.2, 2544, 589.3, 2560, 587.1, 2576, 583.1, 2592, 580.3, 2608, 582.2, 2624, 588.9, 2640, 596.7, 2656, 602.7, 2672, 606.5, 2688, 609, 2704, 611, 2720, 613, 2736, 615.4, 2752, 618.3, 2768, 621.8, 2784, 625.6, 2800, 629.6, 2816, 633.6, 2832, 637.6, 2848, 641.6, 2864, 645.6, 2880, 649.6, 2896, 653.6, 2912, 657.6, 2928, 661.6, 2944, 665.6, 2960, 669.6, 2976, 673.6, 2992, 677.6, 3008, 681.6, 3024, 685.6, 3040, 689.6, 3056, 693.6, 3072, 697.6, 3088, 701.6, 3104, 705.6, 3120, 709.6, 3136, 713.6, 3152, 717.6, 3168, 721.6, 3184, 725.6, 3200, 729.6, 3216, 733.6, 3232, 737.6, 3248, 741.6, 3264, 745.6, 3280, 749.6, 3296, 753.6, 3312, 757.6, 3328, 761.6, 3344, 765.6, 3360, 769.6, 3376, 773.3, 3392, 776.4, 3408, 778.6, 3424, 780.1, 3440, 781.2, 3456, 782.1, 3472, 783.1, 3488, 784.1, 3504, 785, 3520, 786, 3536, 786.9, 3552, 787.9, 3568, 788.9, 3584, 789.8, 3600, 790.8, 3616, 791.7, 3632, 792.7, 3648, 793.6, 3664, 794.6, 3680, 795.6, 3696, 796.5, 3712, 797.5, 3728, 798.4, 3744, 799.4, 3760, 800.4, 3776, 801.3, 3792, 802.3, 3808, 803.3, 3824, 804.5, 3840, 806.5, 3856, 809.6, 3872, 813.6, 3888, 818.3, 3904, 823, 3920, 827.8, 3936, 832.6, 3952, 837.4, 3968, 842.2, 3984, 847, 4000, 851.8, 4016, 856.6, 4032, 861.4, 4048, 866.2, 4064, 871, 4080, 875.8, 4096, 880.6, 4112, 885.4, 4128, 890.2, 4144, 895, 4160, 899.8, 4176, 904.6, 4192, 909.4, 4208, 914.2, 4224, 919, 4240, 923.8, 4256, 928.6, 4272, 933.4, 4288, 938.2, 4304, 943, 4320, 947.8, 4336, 952.6, 4352, 957.4, 4368, 962.2, 4384, 967, 4400, 971.6, 4416, 975.8, 4432, 978.8, 4448, 979.6, 4464, 978, 4480, 976, 4496, 976.8, 4512, 983, 4528, 993.7, 4544, 1005.4, 4560, 1015.5, 4576, 1023.1, 4592, 1029, 4608, 1034.2, 4624, 1039, 4640, 1043.8, 4656, 1048.6, 4672, 1053.4, 4688, 1058.2, 4704, 1063, 4720, 1067.8, 4736, 1072.6, 4752, 1077.4, 4768, 1082.2, 4784, 1087, 4800, 1091.8, 4816, 1096.6, 4832, 1101.2, 4848, 1105.3, 4864, 1109, 4880, 1112.4, 4896, 1115.6, 4912, 1118.8, 4928, 1122, 4944, 1125.2, 4960, 1128.4, 4976, 1131.6, 4992, 1134.8, 5008, 1138, 5024, 1141.2, 5040, 1144.4, 5056, 1147.6, 5072, 1150.8, 5088, 1154, 5104, 1157.2, 5120, 1160.4, 5136, 1163.6, 5152, 1166.8, 5168, 1170, 5184, 1173.2, 5200, 1176.4, 5216, 1179.6, 5232, 1182.8, 5248, 1186, 5264, 1189.2, 5280, 1192.4, 5296, 1195.6, 5312, 1198.8, 5328, 1202, 5344, 1205.2, 5360, 1208.4, 5376, 1211.6, 5392, 1214.8, 5408, 1218, 5424, 1221.2, 5440, 1224.4, 5456, 1227.6, 5472, 1230.8, 5488, 1234, 5504, 1237.2, 5520, 1240.4, 5536, 1243.6, 5552, 1246.8, 5568, 1250, 5584, 1253.2, 5600, 1256.4, 5616, 1259.7, 5632, 1263.3, 5648, 1267.5, 5664, 1272.4, 5680, 1277.9, 5696, 1283.7, 5712, 1289.4, 5728, 1295.2, 5744, 1301, 5760, 1306.7, 5776, 1312.5, 5792, 1318.2, 5808, 1324, 5824, 1329.8, 5840, 1335.5, 5856, 1341.3, 5872, 1347, 5888, 1352.8, 5904, 1358.6, 5920, 1364.3, 5936, 1370.1, 5952, 1375.8, 5968, 1381.6, 5984, 1387.4, 6000, 1393.1, 6016, 1398.9, 6032, 1404.6, 6048, 1410.4, 6064, 1416.2, 6080, 1421.9, 6096, 1427.6, 6112, 1432.9, 6128, 1437.2, 6144, 1439.1, 6160, 1438.2, 6176, 1437, 6192, 1440.3, 6208, 1450, 6224, 1463.1, 6240, 1474.9, 6256, 1483.8, 6272, 1490.7, 6288, 1496.7, 6304, 1502.6, 6320, 1508.3, 6336, 1514.1, 6352, 1519.8, 6368, 1525.6, 6384, 1531.4, 6400, 1537.1, 6416, 1542.9, 6432, 1548.6, 6448, 1554.4, 6464, 1560.2, 6480, 1565.9, 6496, 1571.7, 6512, 1577.4, 6528, 1583.2, 6544, 1589, 6560, 1594.7, 6576, 1600.5, 6592, 1606.2, 6608, 1612, 6624, 1617.8, 6640, 1623.5, 6656, 1629.3, 6672, 1635, 6688, 1640.8, 6704, 1646.6, 6720, 1652.3, 6736, 1658.1, 6752, 1663.8, 6768, 1669.6, 6784, 1675.4, 6800, 1681.1, 6816, 1686.8, 6832, 1692, 6848, 1696.4, 6864, 1699.9, 6880, 1702.7, 6896, 1705.1, 6912, 1707.4, 6928, 1709.4, 6944, 1710.4, 6960, 1709.2, 6976, 1706.9, 6992, 1707.5, 7008, 1712.8, 7024, 1719.9, 7040, 1725.3, 7056, 1728.8, 7072, 1731.4, 7088, 1733.9, 7104, 1736.3, 7120, 1738.7, 7136, 1741.1, 7152, 1743.5, 7168, 1745.9, 7184, 1748.3, 7200, 1750.7, 7216, 1753, 7232, 1755.2, 7248, 1756.9, 7264, 1758.2, 7280, 1759.2, 7296, 1760, 7312, 1760.8, 7328, 1761.6, 7344, 1762.4, 7360, 1763.2, 7376, 1764, 7392, 1764.8, 7408, 1765.6, 7424, 1766.4, 7440, 1767.2, 7456, 1768, 7472, 1768.8, 7488, 1769.4, 7504, 1769.8, 7520, 1770, 7536, 1770, 7552, 1770, 7568, 1770, 7584, 1770, 7600, 1770, 7616, 1770, 7632, 1770, 7648, 1770, 7664, 1770, 7680, 1770, 7696, 1770, 7712, 1770, 7728, 1770, 7744, 1770, 7760, 1770, 7776, 1770, 7792, 1770, 7808, 1770, 7824, 1770, 7840, 1770, 7856, 1770, 7872, 1770, 7888, 1770, 7904, 1770, 7920, 1770, 7936, 1770, 7952, 1770, 7968, 1770, 7984, 1770, 8000, 1770, 8016, 1770, 8032, 1770, 8048, 1770, 8064, 1770, 8080, 1770, 8096, 1770, 8112, 1770, 8128, 1770, 8144, 1770, 8160, 1770, 8176, 1770, 8192, 1770, 8208, 1770, 8224, 1770, 8240, 1770, 8256, 1770, 8272, 1770, 8288, 1770, 8304, 1770, 8320, 1770, 8336, 1770, 8352, 1770, 8368, 1770, 8384, 1770, 8400, 1770)
+width = 1.0
+default_color = Color(0.98, 0.92, 0.9, 1)
+
+[node name="Zones" type="Node2D" parent="World/Ground" unique_id=217498638]
+
+[node name="Dirt1" type="Node2D" parent="World/Ground/Zones" unique_id=1197228173]
+position = Vector2(1600, 329)
+script = ExtResource("7_r")
+width = 120.0
+
+[node name="Ice2" type="Node2D" parent="World/Ground/Zones" unique_id=1047259032]
+position = Vector2(1780, 387)
+script = ExtResource("7_r")
+kind = 2
+width = 470.0
+
+[node name="Dirt3" type="Node2D" parent="World/Ground/Zones" unique_id=669955350]
+position = Vector2(3150, 717)
+script = ExtResource("7_r")
+width = 180.0
+
+[node name="Dirt4" type="Node2D" parent="World/Ground/Zones" unique_id=443956438]
+position = Vector2(4960, 1128)
+script = ExtResource("7_r")
+width = 110.0
+
+[node name="Ice5" type="Node2D" parent="World/Ground/Zones" unique_id=1551898073]
+position = Vector2(6080, 1422)
+script = ExtResource("7_r")
+kind = 2
+width = 330.0
+
+[node name="Signs" type="Node2D" parent="World" unique_id=938740380]
+
+[node name="Sign1" type="Label" parent="World/Signs" unique_id=1063672082]
+offset_left = 150.0
+offset_top = -68.0
+offset_right = 310.0
+offset_bottom = -38.0
+text = "雪の上を ころがると
+大きくなる"
+label_settings = ExtResource("1_r")
+
+[node name="Sign2" type="Label" parent="World/Signs" unique_id=101375192]
+offset_left = 690.0
+offset_top = 50.0
+offset_right = 850.0
+offset_bottom = 80.0
+text = "岩は ジャンプで よけよう"
+label_settings = ExtResource("1_r")
+
+[node name="Sign3" type="Label" parent="World/Signs" unique_id=834045291]
+offset_left = 1540.0
+offset_top = 242.0
+offset_right = 1700.0
+offset_bottom = 272.0
+text = "土の上では 小さくなる
+（ジャンプで とびこせる）"
+label_settings = ExtResource("1_r")
+
+[node name="Sign4" type="Label" parent="World/Signs" unique_id=419302139]
+offset_left = 1780.0
+offset_top = 317.0
+offset_right = 1940.0
+offset_bottom = 347.0
+text = "氷は よくすべる"
+label_settings = ExtResource("1_r")
+
+[node name="Sign5" type="Label" parent="World/Signs" unique_id=1663461368]
+offset_left = 3080.0
+offset_top = 630.0
+offset_right = 3240.0
+offset_bottom = 660.0
+text = "大きいと 橋を くぐれない！"
+label_settings = ExtResource("1_r")
+
+[node name="Sign6" type="Label" parent="World/Signs" unique_id=1932144822]
+offset_left = 4330.0
+offset_top = 881.0
+offset_right = 4490.0
+offset_bottom = 911.0
+text = "大きければ 大木も なぎたおせる"
+label_settings = ExtResource("1_r")
+
+[node name="Sign7" type="Label" parent="World/Signs" unique_id=1062329436]
+offset_left = 5630.0
+offset_top = 1193.0
+offset_right = 5790.0
+offset_bottom = 1223.0
+text = "大斜面！"
+label_settings = ExtResource("1_r")
+
+[node name="Sign8" type="Label" parent="World/Signs" unique_id=882435810]
+offset_left = 7300.0
+offset_top = 1690.0
+offset_right = 7460.0
+offset_bottom = 1720.0
+text = "ふもとの村"
+label_settings = ExtResource("1_r")
+
+[node name="Village" type="Node2D" parent="World" unique_id=973828616]
+
+[node name="House1" type="Sprite2D" parent="World/Village" unique_id=1053187467]
+position = Vector2(7470, 1770)
+texture = ExtResource("8_r")
+centered = false
+offset = Vector2(-20, -36)
+
+[node name="House2" type="Sprite2D" parent="World/Village" unique_id=2112628296]
+position = Vector2(7650, 1771)
+texture = ExtResource("9_r")
+centered = false
+offset = Vector2(-24, -40)
+
+[node name="House3" type="Sprite2D" parent="World/Village" unique_id=941350659]
+position = Vector2(7850, 1771)
+texture = ExtResource("8_r")
+centered = false
+offset = Vector2(-20, -36)
+
+[node name="House4" type="Sprite2D" parent="World/Village" unique_id=1307306651]
+position = Vector2(8060, 1771)
+texture = ExtResource("9_r")
+centered = false
+offset = Vector2(-24, -40)
+
+[node name="GoalFlag" type="Sprite2D" parent="World/Village" unique_id=158811799]
+position = Vector2(7400, 1766)
+texture = ExtResource("10_r")
+centered = false
+offset = Vector2(-2, -32)
+
+[node name="Kids" type="Node2D" parent="World/Village" unique_id=1169841272]
+
+[node name="Kid1" type="AnimatedSprite2D" parent="World/Village/Kids" unique_id=222544276]
+position = Vector2(7522, 1771)
+sprite_frames = ExtResource("11_r")
+animation = &"kid_blue"
+offset = Vector2(0, -8)
+
+[node name="Kid2" type="AnimatedSprite2D" parent="World/Village/Kids" unique_id=20624206]
+position = Vector2(7540, 1771)
+sprite_frames = ExtResource("12_r")
+animation = &"kid_green"
+offset = Vector2(0, -8)
+
+[node name="Kid3" type="AnimatedSprite2D" parent="World/Village/Kids" unique_id=754164057]
+position = Vector2(7608, 1771)
+sprite_frames = ExtResource("11_r")
+animation = &"kid_blue"
+offset = Vector2(0, -8)
+flip_h = true
+
+[node name="Kid4" type="AnimatedSprite2D" parent="World/Village/Kids" unique_id=1832457988]
+position = Vector2(7626, 1771)
+sprite_frames = ExtResource("12_r")
+animation = &"kid_green"
+offset = Vector2(0, -8)
+flip_h = true
+
+[node name="Obstacles" type="Node2D" parent="World" unique_id=1196774979]
+
+[node name="Drift1" parent="World/Obstacles" unique_id=2107063636 instance=ExtResource("13_r")]
+position = Vector2(260, 27)
+debris = PackedColorArray()
+
+[node name="Snowman1" parent="World/Obstacles" unique_id=1650382718 instance=ExtResource("14_r")]
+position = Vector2(420, 61)
+debris = PackedColorArray()
+
+[node name="Fence1" parent="World/Obstacles" unique_id=1592012332 instance=ExtResource("15_r")]
+position = Vector2(600, 101)
+
+[node name="Rock1" parent="World/Obstacles" unique_id=1120963573 instance=ExtResource("16_r")]
+position = Vector2(780, 144)
+debris = PackedColorArray()
+
+[node name="Fence2" parent="World/Obstacles" unique_id=902684885 instance=ExtResource("15_r")]
+position = Vector2(1000, 209)
+
+[node name="Fence3" parent="World/Obstacles" unique_id=543529005 instance=ExtResource("15_r")]
+position = Vector2(1080, 229)
+
+[node name="PineSmall1" parent="World/Obstacles" unique_id=1979412676 instance=ExtResource("17_r")]
+position = Vector2(1180, 247)
+
+[node name="Rock2" parent="World/Obstacles" unique_id=1792210393 instance=ExtResource("16_r")]
+position = Vector2(1420, 291)
+debris = PackedColorArray()
+
+[node name="Coal1" parent="World/Obstacles" unique_id=1202803589 instance=ExtResource("18_r")]
+position = Vector2(1424, 255)
+float_height = 36.0
+debris = PackedColorArray()
+
+[node name="Fence4" parent="World/Obstacles" unique_id=1927447143 instance=ExtResource("15_r")]
+position = Vector2(1900, 426)
+
+[node name="Fence5" parent="World/Obstacles" unique_id=872596187 instance=ExtResource("15_r")]
+position = Vector2(1960, 446)
+
+[node name="Fence6" parent="World/Obstacles" unique_id=1317816701 instance=ExtResource("15_r")]
+position = Vector2(2020, 465)
+
+[node name="Fence7" parent="World/Obstacles" unique_id=733879354 instance=ExtResource("15_r")]
+position = Vector2(2080, 484)
+
+[node name="Rock3" parent="World/Obstacles" unique_id=691732991 instance=ExtResource("16_r")]
+position = Vector2(2190, 520)
+debris = PackedColorArray()
+
+[node name="Snowman2" parent="World/Obstacles" unique_id=1080465100 instance=ExtResource("14_r")]
+position = Vector2(2350, 568)
+debris = PackedColorArray()
+
+[node name="PineSmall2" parent="World/Obstacles" unique_id=444045407 instance=ExtResource("17_r")]
+position = Vector2(2460, 583)
+
+[node name="PineSmall3" parent="World/Obstacles" unique_id=1496504157 instance=ExtResource("17_r")]
+position = Vector2(2720, 614)
+
+[node name="Drift2" parent="World/Obstacles" unique_id=2068257039 instance=ExtResource("13_r")]
+position = Vector2(2820, 637)
+debris = PackedColorArray()
+
+[node name="Rock4" parent="World/Obstacles" unique_id=1274925678 instance=ExtResource("16_r")]
+position = Vector2(2960, 672)
+debris = PackedColorArray()
+
+[node name="Fence8" parent="World/Obstacles" unique_id=821228332 instance=ExtResource("15_r")]
+position = Vector2(3060, 696)
+
+[node name="LogBridge1" parent="World/Obstacles" unique_id=533514438 instance=ExtResource("19_r")]
+position = Vector2(3460, 782)
+debris = PackedColorArray()
+
+[node name="Carrot1" parent="World/Obstacles" unique_id=1176953469 instance=ExtResource("20_r")]
+position = Vector2(3482, 782)
+float_height = 3.0
+debris = PackedColorArray()
+
+[node name="LogBridge2" parent="World/Obstacles" unique_id=571993510 instance=ExtResource("19_r")]
+position = Vector2(3640, 793)
+debris = PackedColorArray()
+
+[node name="Snowman3" parent="World/Obstacles" unique_id=1504975731 instance=ExtResource("14_r")]
+position = Vector2(3820, 805)
+debris = PackedColorArray()
+
+[node name="Snowman4" parent="World/Obstacles" unique_id=957110072 instance=ExtResource("14_r")]
+position = Vector2(3920, 829)
+debris = PackedColorArray()
+
+[node name="Fence9" parent="World/Obstacles" unique_id=2109727722 instance=ExtResource("15_r")]
+position = Vector2(4060, 871)
+
+[node name="PineSmall4" parent="World/Obstacles" unique_id=306446360 instance=ExtResource("17_r")]
+position = Vector2(4160, 901)
+
+[node name="Rock5" parent="World/Obstacles" unique_id=1046800565 instance=ExtResource("16_r")]
+position = Vector2(4270, 935)
+debris = PackedColorArray()
+
+[node name="PineBig1" parent="World/Obstacles" unique_id=1717839037 instance=ExtResource("21_r")]
+position = Vector2(4660, 1051)
+
+[node name="PineBig2" parent="World/Obstacles" unique_id=950075339 instance=ExtResource("21_r")]
+position = Vector2(4820, 1099)
+
+[node name="Rock6" parent="World/Obstacles" unique_id=1007982800 instance=ExtResource("16_r")]
+position = Vector2(5160, 1170)
+debris = PackedColorArray()
+
+[node name="Snowman5" parent="World/Obstacles" unique_id=320333564 instance=ExtResource("14_r")]
+position = Vector2(5260, 1189)
+debris = PackedColorArray()
+
+[node name="PineSmall5" parent="World/Obstacles" unique_id=752029848 instance=ExtResource("17_r")]
+position = Vector2(5400, 1217)
+
+[node name="PineSmall6" parent="World/Obstacles" unique_id=1171743763 instance=ExtResource("17_r")]
+position = Vector2(5450, 1227)
+
+[node name="Fence10" parent="World/Obstacles" unique_id=1933965993 instance=ExtResource("15_r")]
+position = Vector2(5560, 1249)
+
+[node name="Drift3" parent="World/Obstacles" unique_id=1688405550 instance=ExtResource("13_r")]
+position = Vector2(5720, 1294)
+debris = PackedColorArray()
+
+[node name="PineBig3" parent="World/Obstacles" unique_id=760367873 instance=ExtResource("21_r")]
+position = Vector2(5870, 1347)
+
+[node name="Rock7" parent="World/Obstacles" unique_id=857202555 instance=ExtResource("16_r")]
+position = Vector2(6020, 1402)
+debris = PackedColorArray()
+
+[node name="Bucket1" parent="World/Obstacles" unique_id=158613235 instance=ExtResource("22_r")]
+position = Vector2(6262, 1423)
+float_height = 64.0
+debris = PackedColorArray()
+
+[node name="Fence11" parent="World/Obstacles" unique_id=179826318 instance=ExtResource("15_r")]
+position = Vector2(6360, 1524)
+
+[node name="PineBig4" parent="World/Obstacles" unique_id=421996679 instance=ExtResource("21_r")]
+position = Vector2(6520, 1581)
+
+[node name="Snowman6" parent="World/Obstacles" unique_id=1842309060 instance=ExtResource("14_r")]
+position = Vector2(6660, 1632)
+debris = PackedColorArray()
+
+[node name="Rock8" parent="World/Obstacles" unique_id=566072246 instance=ExtResource("16_r")]
+position = Vector2(6760, 1669)
+debris = PackedColorArray()
+
+[node name="Fence12" parent="World/Obstacles" unique_id=1067267396 instance=ExtResource("15_r")]
+position = Vector2(6900, 1707)
+
+[node name="Coal2" parent="World/Obstacles" unique_id=1358409058 instance=ExtResource("18_r")]
+position = Vector2(7060, 1727)
+float_height = 3.0
+debris = PackedColorArray()
+
+[node name="PineSmall7" parent="World/Obstacles" unique_id=1238344313 instance=ExtResource("17_r")]
+position = Vector2(7130, 1741)
+
+[node name="Goal" type="Marker2D" parent="World" unique_id=2143549477]
+position = Vector2(7400, 1765)
+
+[node name="StopPoint" type="Marker2D" parent="World" unique_id=876681406]
+position = Vector2(7580, 1770)
+
+[node name="Snowball" type="Node2D" parent="World" unique_id=852963588]
+position = Vector2(40, -6)
+script = ExtResource("23_r")
+
+[node name="Head" type="Node2D" parent="World" unique_id=2053417270]
+visible = false
+script = ExtResource("24_r")
+
+[node name="Fx" type="Node2D" parent="World" unique_id=1045901490]
+script = ExtResource("25_r")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=831960492]
+position = Vector2(150, -20)
+script = ExtResource("26_r")
+target_path = NodePath("../World/Snowball")
+
+[node name="Audio" type="Node" parent="." unique_id=1090913506]
+
+[node name="Bgm" type="AudioStreamPlayer" parent="Audio" unique_id=1913817041]
+stream = ExtResource("27_r")
+volume_db = -10.0
+
+[node name="Jump" type="AudioStreamPlayer" parent="Audio" unique_id=944926883]
+stream = ExtResource("28_r")
+volume_db = -4.0
+
+[node name="Smash" type="AudioStreamPlayer" parent="Audio" unique_id=476413670]
+stream = ExtResource("29_r")
+volume_db = -6.0
+
+[node name="Bonk" type="AudioStreamPlayer" parent="Audio" unique_id=933015430]
+stream = ExtResource("30_r")
+volume_db = -4.0
+
+[node name="Collect" type="AudioStreamPlayer" parent="Audio" unique_id=715713633]
+stream = ExtResource("31_r")
+volume_db = -8.0
+
+[node name="Absorb" type="AudioStreamPlayer" parent="Audio" unique_id=352396682]
+stream = ExtResource("32_r")
+volume_db = -10.0
+
+[node name="Goal" type="AudioStreamPlayer" parent="Audio" unique_id=269912486]
+stream = ExtResource("33_r")
+volume_db = -12.0
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=439011100]
+layer = 10
+
+[node name="SizeLabel" type="Label" parent="HUD" unique_id=675277802]
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 160.0
+offset_bottom = 18.0
+text = "おおきさ 60cm"
+label_settings = ExtResource("1_r")
+
+[node name="ScoreLabel" type="Label" parent="HUD" unique_id=1979787460]
+offset_left = 8.0
+offset_top = 18.0
+offset_right = 160.0
+offset_bottom = 32.0
+text = "スコア 0"
+label_settings = ExtResource("1_r")
+
+[node name="TimeLabel" type="Label" parent="HUD" unique_id=205785532]
+offset_left = 316.0
+offset_top = 4.0
+offset_right = 376.0
+offset_bottom = 18.0
+text = "0.0"
+label_settings = ExtResource("1_r")
+horizontal_alignment = 2
+
+[node name="Icons" type="Control" parent="HUD" unique_id=1093979690]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 300.0
+offset_top = 20.0
+offset_right = 380.0
+offset_bottom = 32.0
+
+[node name="coal1" type="TextureRect" parent="HUD/Icons" unique_id=276502909]
+layout_mode = 0
+offset_right = 3.0
+offset_bottom = 3.0
+scale = Vector2(2, 2)
+texture = ExtResource("34_r")
+
+[node name="coal2" type="TextureRect" parent="HUD/Icons" unique_id=990967517]
+layout_mode = 0
+offset_left = 10.0
+offset_right = 13.0
+offset_bottom = 3.0
+scale = Vector2(2, 2)
+texture = ExtResource("34_r")
+
+[node name="carrot" type="TextureRect" parent="HUD/Icons" unique_id=1419537147]
+layout_mode = 0
+offset_left = 20.0
+offset_right = 27.0
+offset_bottom = 2.0
+scale = Vector2(2, 2)
+texture = ExtResource("35_r")
+
+[node name="bucket" type="TextureRect" parent="HUD/Icons" unique_id=987684449]
+layout_mode = 0
+offset_left = 38.0
+offset_right = 45.0
+offset_bottom = 4.0
+scale = Vector2(2, 2)
+texture = ExtResource("36_r")
+
+[node name="Message" type="Label" parent="HUD" unique_id=1394144876]
+offset_top = 40.0
+offset_right = 384.0
+offset_bottom = 80.0
+text = "Space で スタート"
+label_settings = ExtResource("1_r")
+horizontal_alignment = 1
+
+[node name="Result" type="Panel" parent="HUD" unique_id=1685031066]
+visible = false
+offset_left = 206.0
+offset_top = 36.0
+offset_right = 378.0
+offset_bottom = 208.0
+theme_override_styles/panel = SubResource("result_box")
+
+[node name="Text" type="Label" parent="HUD/Result" unique_id=1968170638]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 164.0
+offset_bottom = 164.0
+text = "けっか"
+label_settings = ExtResource("1_r")
+horizontal_alignment = 1

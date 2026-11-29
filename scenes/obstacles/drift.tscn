@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/obstacle.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://sprites/props/drift.aseprite" id="2_tex"]
+
+[node name="Drift" type="Node2D"]
+script = ExtResource("1_script")
+kind = 1
+area_delta = 40.0
+points = 5
+sink = 2.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+centered = false
+offset = Vector2(-12, -8)

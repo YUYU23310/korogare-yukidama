@@ -1,0 +1,14 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://c5fw6v5daxh7w"]
+
+[sub_resource type="SystemFont" id="SystemFont_menn3"]
+font_names = PackedStringArray("MS Gothic", "Yu Gothic UI", "Meiryo")
+antialiasing = 0
+hinting = 0
+subpixel_positioning = 0
+
+[resource]
+font = SubResource("SystemFont_menn3")
+font_size = 12
+font_color = Color(1, 0.98, 0.92, 1)
+shadow_size = 0
+shadow_color = Color(0.14, 0.12, 0.2, 1)
