@@ -2,13 +2,17 @@
 
 親フォルダの `Godot_Games/CLAUDE.md` のルールも適用される。
 
+**このフォルダは独立した公開リポジトリ `YUYU23310/korogare-yukidama`**（2026-11-29 にユーザーが決めた。godot-sandbox からは外し、sandbox の `.gitignore` に入れてある。履歴は `git subtree split` で持ってきた）。コミットとプッシュはこのフォルダの中で行う。作者のメールは GitHub の noreply（このリポジトリの `git config user.email`）にしてある。Web 版は `gh-pages` ブランチ → https://yuyu23310.github.io/korogare-yukidama/ 。人に見せる説明は `README.md`
+
 ## プロジェクト
 - 目的: 雪玉になって山を転がり下る、1 回 45 秒ほどのサイドビュー（2026-11-29。ユーザーの「2D ピクセルの面白いゲームを考え作ってみて」に Claude が出した案）。地面を転がるだけで少しずつ大きくなり、土の上で小さくなる。大きいほど速く、柵や木をなぎ倒せるが、跳ぶ高さは低くなる。ふもとの村で雪だるまの胴になり、頭が落ちてきて、拾った石炭（目）・にんじん（鼻）・バケツ（帽子）で顔ができる
 - この試作で確かめたい問い（1 つだけ）: 「大きさを育てる・わざと削る」の判断（土を跳び越えて大きさを守る／雪だるまを吸い込んで大木をこわせる大きさにしておく／大きいと跳ぶ高さが下がるので岩に気をつける）が、もう一度やりたくなる手応えになるか
 - 続ける合図・やめる合図: 続ける「ランクを上げたくて 3 回以上やり直した」、やめる「大きさを気にせず → を押すだけで済んでしまう」
 - 問いに答えが出たら、続ける・やめる・調整のどれかを `notes/プロジェクト一覧.md` の「状態」に書く（考え方は gamedev-skills の prototype-fast。`reports/Godot ゲーム制作 おすすめスキル.md`）
 - 画面 384×216 を 5 倍（1920×1080）、`viewport` の拡大・整数倍、スナップ 2 つともオン
-- 操作: Space（Z・↑・W）でスタートとジャンプ（早く離すと低く跳ぶ）、→ 押す、← ブレーキ、R はじめから
+- 操作: Space（Z・↑・W）でスタートとジャンプ（早く離すと低く跳ぶ）、→ 押す、← ブレーキ、P・Esc ひとやすみ、R はじめから。マウスの左ボタン・タップは Space と同じ（`game.gd` が `Input.action_press("jump")` にする。スマホの Web 版用）。パッドは A・十字・Start（ひとやすみ）・Back（はじめから）
+- タイトル（`HUD/Title`。題名・遊び方・自己ベスト）→ Space かタップで始まる。結果のあとも Space・タップでもう一度。自己ベスト（点・ランク・大きさ）は `user://best.cfg`（Web 版はブラウザに残る）。テストでは `save_best = false`
+- ひとやすみ: Main は「いつも動く」、World・Camera・Audio は「止まる」（`process_mode`）。HUD は止まらない
 - Godot 4.7.2 / GDScript（静的型付け） / 2D ピクセルのサイドビュー / GL Compatibility
 - テクスチャは最近傍（`default_texture_filter=0`）
 
@@ -34,7 +38,7 @@
 - 絵は全部 `sprites/` の `.aseprite`（Aseprite Wizard。子どもは SpriteFrames（動きの名前 = ファイル名）、ほかは静止画）。最初は `art_src/props.px.js`（claude-pxl）と `tools/px_to_aseprite.py`（背景は手続き）で作った。**`px_to_aseprite.py` を走らせると Aseprite での直しが上書きされる**。`--only 名前` で挙げた物だけ作り直す
 - 地面・雪玉・雪だるまの頭はコードで描く（大きさが毎フレーム変わる・坂をエディタで直せるようにするため。`.aseprite` にしていない）。色は共通パレットの青のランプと白
 - 色は共通パレット（`tools/palette/`）から。輪郭線なし・ディザなし
-- 文字: `ui/hud_label.tres`（`261127-far-tower` から写した。MS Gothic 12px）
+- 文字: `ui/hud_label.tres`（12px）・`ui/title_label.tres`（24px、縁取り）。字体は PixelMplus12（`assets/fonts/`、M+ FONT LICENSE）。前は Windows の MS Gothic だったが、Web 版で日本語が出ないので 2026-11-29 に替えた
 
 ## 音
 - BGM `assets/bgm/snowball_bgm.ogg`（Stable Audio 3 の v1、139 BPM の 32 小節でループ）と効果音 6 つ（rFXGen）は、2026-11-29 にユーザーが**すべて採用**と決めた（試聴ページ `snowball-listen`、`_previews/261129-snowball-down/listen/` で聴いて）。出どころとシードは `CREDITS.md`
@@ -53,9 +57,15 @@
 - エディタで開いているシーン（`.tscn`）を、ファイルとして直接書き換えない。開いているシーンの変更は MCP ツールで行い、区切りで保存する
 - 変更のあとは、スキル `verify-game` の手順で確かめる（下の「確かめ方」）。操作感と音の気持ちよさは確かめられないので、ユーザーに確認してもらう
 
+## Web 版（2026-11-29）
+- 書き出し: `"$GODOT_BIN" --headless --path . --export-release "Web" builds/web/index.html`（`export_presets.cfg`。スレッドなし・テストと道具と絵の元は入れない。Godot AI の自動読み込みは書き出しのときに自動で外れる。`builds/` は Git の対象外）
+- 手元で見る: ルートの `.claude/launch.json` の `snowball-web`（8064）を `preview_start`
+- 公開: `builds/web/` の中身を `gh-pages` ブランチ（履歴を持たない 1 コミット）に置いて push する。GitHub Pages はそのブランチの `/` から配る
+- 小さい画面（2 倍に届かない。スマホ）では、Web 版だけ整数倍をやめて画面いっぱいに広げる（`game.gd` の `_fit_small_screen`）
+
 ## 確かめ方
 - 書式と起動: `/godot-check`
-- 自動で動かす: `tests/smoke.gd`（ヘッドレス）。自動操縦でゴールまで行き、頭が胴の真上に乗って結果が出る → 1 つずつ置き直して、土で縮む・氷で変わらない・小さい玉は柵でごつん・大きい玉は柵をこわす・土では半径 6 より縮まない・縮みすぎてとける、を確かめる
+- 自動で動かす: `tests/smoke.gd`（ヘッドレス）。タイトルが出ている → タップ（マウスの左ボタン）で始まる → ひとやすみの間は玉が止まる → 自動操縦でゴールまで行き、頭が胴の真上に乗って結果が出る → 1 つずつ置き直して、土で縮む・氷で変わらない・小さい玉は柵でごつん・大きい玉は柵をこわす・土では半径 6 より縮まない・縮みすぎてとける、を確かめる
 - 見た目: `tests/screenshot.gd`（ウィンドウ付き。`-- <出力フォルダ>`）が自動操縦で走って 7 場面（start・early・ice・carrot・bigtree・slope・result）を撮る。粒に乱数を使うので visual_diff の基準はまだ作っていない
 - 音: `tools/audio_check.py`
 - 実行ファイルは環境変数 `GODOT_BIN`。コマンドの形はスキル `verify-game` にある

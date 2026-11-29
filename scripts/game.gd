@@ -1,10 +1,14 @@
 extends Node2D
 ## ころがれ雪だま の進行: はじまり → 転がる → ゴール（雪だるまになる）→ 結果。とけたら やりなおし。
 ## 画面に出る物は全部 main.tscn に置いてある。ここは置いたノードを使うだけ。
+## 操作: キーボード（Space・→・←・R・P）、パッド、マウスとタッチ（押す = Space。スマホの Web 版でも遊べる）。
+## 自己ベストは user://best.cfg に残す（Web 版ではブラウザに残る）。
+## 一時停止のため Main は「いつも動く」、World・Camera・Audio は「止まる」にしてある。
 
 enum State { READY, PLAY, FINISH, RESULT, FAILED }
 
 const CM_PER_PX := 5.0  ## 半径 1 ドット = 直径 10cm として見せる
+const BEST_PATH := "user://best.cfg"
 
 @export var rank_s := 1900
 @export var rank_a := 1400
@@ -18,6 +22,12 @@ var bonk_count := 0
 var time := 0.0
 var _finish_timer := 0.0
 var _spray_t := 0.0
+var best_score := 0
+var best_rank := ""
+var best_size := 0
+var new_record := false
+var save_best := true  ## テストでは false にして、自己ベストを書き換えない
+var _touch_down := false  ## マウス・タッチで「跳ぶ」を押している
 
 @onready var ball: Snowball = $World/Snowball
 @onready var ground: Ground = $World/Ground
@@ -35,6 +45,9 @@ var _spray_t := 0.0
 @onready var result: Control = $HUD/Result
 @onready var result_text: Label = $HUD/Result/Text
 @onready var sfx: Node = $Audio
+@onready var title: Control = $HUD/Title
+@onready var best_text: Label = $HUD/Title/BestText
+@onready var pause_label: Label = $HUD/PauseLabel
 
 
 func _ready() -> void:
@@ -54,7 +67,14 @@ func _ready() -> void:
 			k.frame = 0
 	for ic in icons.get_children():
 		(ic as CanvasItem).modulate = Color(1, 1, 1, 0.25)
-	message.text = "Space で スタート\n→ おす　← ブレーキ　Space ジャンプ"
+	message.text = ""
+	pause_label.visible = false
+	title.visible = true
+	_load_best()
+	if OS.has_feature("web"):
+		get_window().size_changed.connect(_fit_small_screen)
+		_fit_small_screen()
+	best_text.text = "ベスト %d（ランク %s・%dcm）" % [best_score, best_rank, best_size] if best_score > 0 else ""
 	_update_hud()
 
 
@@ -65,17 +85,71 @@ func start() -> void:
 	ball.controlled = true
 	ball.vel.x = 50.0
 	message.text = ""
+	title.visible = false
 	_play("Bgm")
 
 
+func restart() -> void:
+	if _touch_down:
+		Input.action_release("jump")
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+
+
+func set_paused(on: bool) -> void:
+	if state != State.PLAY and on:
+		return
+	get_tree().paused = on
+	pause_label.visible = on
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		set_paused(not get_tree().paused)
+		return
+	if get_tree().paused:
+		if event.is_action_pressed("jump") or _is_press(event):
+			set_paused(false)
+		return
 	if event.is_action_pressed("restart"):
-		get_tree().reload_current_scene()
-	elif event.is_action_pressed("jump") and state == State.READY:
-		start()
+		restart()
+		return
+	# マウス・タッチ: 押している間は「跳ぶ」を押したことにする（早く離すと低く跳ぶのも同じ）
+	var mb := event as InputEventMouseButton
+	if mb and mb.button_index == MOUSE_BUTTON_LEFT:
+		if mb.pressed:
+			_press_any()
+			if state == State.PLAY:
+				_touch_down = true
+				Input.action_press("jump")
+		elif _touch_down:
+			_touch_down = false
+			Input.action_release("jump")
+		return
+	if event.is_action_pressed("jump"):
+		_press_any()
+
+
+func _is_press(event: InputEvent) -> bool:
+	var mb := event as InputEventMouseButton
+	return mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT
+
+
+## Space・タップ: 始める・結果のあとにもう一度
+func _press_any() -> void:
+	match state:
+		State.READY:
+			start()
+		State.RESULT:
+			if result.visible:
+				restart()
+		State.FAILED:
+			restart()
 
 
 func _physics_process(delta: float) -> void:
+	if get_tree().paused:
+		return
 	match state:
 		State.PLAY:
 			time += delta
@@ -170,7 +244,7 @@ func _on_melted() -> void:
 	state = State.FAILED
 	ball.visible = false
 	fx.burst(ball.global_position, PackedColorArray([Color("#faebe6"), Color("#a5cdcc")]), 20, 90.0)
-	message.text = "とけちゃった…\nR で もう一度"
+	message.text = "とけちゃった…\nSpace・タップ・R で もう一度"
 
 
 func _finish() -> void:
@@ -229,10 +303,44 @@ func _show_result() -> void:
 	var names := _item_names()
 	var face_text := "目 %d　鼻 %s　帽子 %s" % [mini(names.count("coal"), 2),
 		"○" if names.has("carrot") else "×", "○" if names.has("bucket") else "×"]
-	result_text.text = "ゆきだま まつり\n\nおおきさ %dcm\nこわした %d　ごつん %d\n%s\nタイム %.1f 秒\n\nスコア %d　ランク %s\n\nR で もう一度" % [
-		size_cm(), smashed_count, bonk_count, face_text, time, final_score(), rank()]
+	var f := final_score()
+	new_record = f > best_score
+	if new_record:
+		best_score = f
+		best_rank = rank()
+		best_size = size_cm()
+		_save_best()
+	var best_line := "しんきろく！" if new_record else "ベスト %d（%s）" % [best_score, best_rank]
+	result_text.text = "ゆきだま まつり\nおおきさ %dcm\nこわした %d　ごつん %d\n%s\nタイム %.1f 秒\n\nスコア %d　ランク %s\n%s\n\nSpace・タップで もう一度" % [
+		size_cm(), smashed_count, bonk_count, face_text, time, f, rank(), best_line]
 	result.visible = true
 	message.text = ""
+
+
+## Web 版で画面が小さいとき（スマホなど、2 倍に届かない）は、整数倍をやめて画面いっぱいに広げる
+func _fit_small_screen() -> void:
+	var w := get_window()
+	var small := w.size.x < 384 * 2 or w.size.y < 216 * 2
+	w.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL if small else Window.CONTENT_SCALE_STRETCH_INTEGER
+
+
+func _load_best() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(BEST_PATH) != OK:
+		return
+	best_score = cfg.get_value("best", "score", 0)
+	best_rank = cfg.get_value("best", "rank", "")
+	best_size = cfg.get_value("best", "size_cm", 0)
+
+
+func _save_best() -> void:
+	if not save_best:
+		return
+	var cfg := ConfigFile.new()
+	cfg.set_value("best", "score", best_score)
+	cfg.set_value("best", "rank", best_rank)
+	cfg.set_value("best", "size_cm", best_size)
+	cfg.save(BEST_PATH)
 
 
 ## 効果音を鳴らす（Audio の下に置いた AudioStreamPlayer の名前）

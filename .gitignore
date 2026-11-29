@@ -4,3 +4,4 @@
 
 # claude-pxl の書き出し（props.px.js から作り直せる。正は sprites/ の .aseprite）
 art_src/out/
+builds/

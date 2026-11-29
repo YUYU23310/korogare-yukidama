@@ -19,6 +19,7 @@ var absorbed := 0
 var bonks := 0
 var collected: Array[String] = []
 var log_lines: Array[String] = []
+var pause_x := 0.0
 
 
 func _initialize() -> void:
@@ -33,6 +34,7 @@ func _load_main() -> Node:
 		errors.append("メインシーンを読み込めない: %s" % path)
 		return null
 	var m := scene.instantiate()
+	m.save_best = false  # 自己ベストを書き換えない
 	root.add_child(m)
 	return m
 
@@ -86,8 +88,27 @@ func _process(_delta: float) -> bool:
 				check(b.on_ground, "始めに玉が地面に着いていない")
 				check(main.state == main.State.READY, "始めが READY でない")
 			if frame == 10:
-				main.start()
-			if frame > 10:
+				check((main.get_node("HUD/Title") as Control).visible, "始めにタイトルが出ていない")
+				# タップ（マウスの左ボタン）で始まる。スマホの Web 版の操作
+				var ev := InputEventMouseButton.new()
+				ev.button_index = MOUSE_BUTTON_LEFT
+				ev.pressed = true
+				main._unhandled_input(ev)
+				var up := InputEventMouseButton.new()
+				up.button_index = MOUSE_BUTTON_LEFT
+				up.pressed = false
+				main._unhandled_input(up)
+				check(main.state == main.State.PLAY, "タップで始まらない")
+				check(not (main.get_node("HUD/Title") as Control).visible, "始まってもタイトルが消えない")
+			# 一時停止: 止めている間は玉が動かず、解くと動く
+			if frame == 120:
+				main.set_paused(true)
+				pause_x = _ball().global_position.x
+				check(paused and (main.get_node("HUD/PauseLabel") as Control).visible, "一時停止の表示が出ない")
+			if frame == 150:
+				check(absf(_ball().global_position.x - pause_x) < 0.01, "一時停止中に玉が動いた")
+				main.set_paused(false)
+			if frame > 10 and not paused:
 				var b := _ball()
 				if b.controlled:
 					b.auto_input = _autopilot()

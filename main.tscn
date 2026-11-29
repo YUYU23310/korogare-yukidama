@@ -34,6 +34,7 @@
 [ext_resource type="AudioStream" uid="uid://bia4eu76cl7o1" path="res://assets/sfx/goal.ogg" id="33_r"]
 [ext_resource type="Texture2D" uid="uid://d1trwaoqeqvob" path="res://sprites/items/coal.aseprite" id="34_r"]
 [ext_resource type="Texture2D" uid="uid://dxmnmfiweo0ww" path="res://sprites/items/carrot.aseprite" id="35_r"]
+[ext_resource type="LabelSettings" path="res://ui/title_label.tres" id="36_ok6jj"]
 [ext_resource type="Texture2D" uid="uid://bvn0j0ahhq615" path="res://sprites/items/bucket.aseprite" id="36_r"]
 
 [sub_resource type="StyleBoxFlat" id="result_box"]
@@ -45,6 +46,7 @@ border_width_bottom = 1
 border_color = Color(0.98, 0.92, 0.9, 1)
 
 [node name="Main" type="Node2D" unique_id=1022639145]
+process_mode = 3
 script = ExtResource("2_r")
 
 [node name="Sky" type="CanvasLayer" parent="." unique_id=569030347]
@@ -75,6 +77,7 @@ texture = ExtResource("5_r")
 centered = false
 
 [node name="World" type="Node2D" parent="." unique_id=1605445365]
+process_mode = 1
 
 [node name="Ground" type="Node2D" parent="World" unique_id=2003897262]
 script = ExtResource("6_r")
@@ -401,7 +404,6 @@ position = Vector2(7580, 1770)
 [node name="Snowball" type="Node2D" parent="World" unique_id=852963588]
 position = Vector2(40, -6)
 script = ExtResource("23_r")
-dirt_floor_r = null
 
 [node name="Head" type="Node2D" parent="World" unique_id=2053417270]
 visible = false
@@ -411,11 +413,13 @@ script = ExtResource("24_r")
 script = ExtResource("25_r")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=831960492]
+process_mode = 1
 position = Vector2(150, -20)
 script = ExtResource("26_r")
 target_path = NodePath("../World/Snowball")
 
 [node name="Audio" type="Node" parent="." unique_id=1090913506]
+process_mode = 1
 
 [node name="Bgm" type="AudioStreamPlayer" parent="Audio" unique_id=1913817041]
 stream = ExtResource("27_r")
@@ -480,12 +484,14 @@ offset_left = 300.0
 offset_top = 20.0
 offset_right = 380.0
 offset_bottom = 32.0
+mouse_filter = 2
 
 [node name="coal1" type="TextureRect" parent="HUD/Icons" unique_id=276502909]
 layout_mode = 0
 offset_right = 3.0
 offset_bottom = 3.0
 scale = Vector2(2, 2)
+mouse_filter = 2
 texture = ExtResource("34_r")
 
 [node name="coal2" type="TextureRect" parent="HUD/Icons" unique_id=990967517]
@@ -494,6 +500,7 @@ offset_left = 10.0
 offset_right = 13.0
 offset_bottom = 3.0
 scale = Vector2(2, 2)
+mouse_filter = 2
 texture = ExtResource("34_r")
 
 [node name="carrot" type="TextureRect" parent="HUD/Icons" unique_id=1419537147]
@@ -502,6 +509,7 @@ offset_left = 20.0
 offset_right = 27.0
 offset_bottom = 2.0
 scale = Vector2(2, 2)
+mouse_filter = 2
 texture = ExtResource("35_r")
 
 [node name="bucket" type="TextureRect" parent="HUD/Icons" unique_id=987684449]
@@ -510,6 +518,7 @@ offset_left = 38.0
 offset_right = 45.0
 offset_bottom = 4.0
 scale = Vector2(2, 2)
+mouse_filter = 2
 texture = ExtResource("36_r")
 
 [node name="Message" type="Label" parent="HUD" unique_id=1394144876]
@@ -526,6 +535,7 @@ offset_left = 206.0
 offset_top = 36.0
 offset_right = 378.0
 offset_bottom = 208.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("result_box")
 
 [node name="Text" type="Label" parent="HUD/Result" unique_id=1968170638]
@@ -535,5 +545,51 @@ offset_top = 8.0
 offset_right = 164.0
 offset_bottom = 164.0
 text = "けっか"
+label_settings = ExtResource("1_r")
+horizontal_alignment = 1
+
+[node name="Title" type="Control" parent="HUD" unique_id=260401332]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 384.0
+offset_bottom = 216.0
+mouse_filter = 2
+
+[node name="TitleText" type="Label" parent="HUD/Title" unique_id=1815933252]
+layout_mode = 0
+offset_top = 36.0
+offset_right = 384.0
+offset_bottom = 70.0
+text = "ころがれ 雪だま"
+label_settings = ExtResource("36_ok6jj")
+horizontal_alignment = 1
+
+[node name="SubText" type="Label" parent="HUD/Title" unique_id=708276362]
+layout_mode = 0
+offset_top = 150.0
+offset_right = 384.0
+offset_bottom = 196.0
+text = "Space・タップ で スタート
+→ おす　← ブレーキ　Space・タップ ジャンプ
+P ひとやすみ　R はじめから"
+label_settings = ExtResource("1_r")
+horizontal_alignment = 1
+
+[node name="BestText" type="Label" parent="HUD/Title" unique_id=1501376522]
+layout_mode = 0
+offset_top = 72.0
+offset_right = 384.0
+offset_bottom = 88.0
+text = "ベスト 0"
+label_settings = ExtResource("1_r")
+horizontal_alignment = 1
+
+[node name="PauseLabel" type="Label" parent="HUD" unique_id=1038080368]
+visible = false
+offset_top = 92.0
+offset_right = 384.0
+offset_bottom = 124.0
+text = "ひとやすみ中
+P・Space・タップで つづける"
 label_settings = ExtResource("1_r")
 horizontal_alignment = 1

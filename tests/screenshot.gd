@@ -19,6 +19,7 @@ func _initialize() -> void:
 		out = args[0]
 	var path: String = ProjectSettings.get_setting("application/run/main_scene", "")
 	main = (load(path) as PackedScene).instantiate()
+	main.save_best = false  # 自己ベストを書き換えない
 	root.add_child(main)
 
 

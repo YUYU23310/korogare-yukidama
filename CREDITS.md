@@ -4,6 +4,9 @@
 - Aseprite Wizard 9.8.0（Vinicius Gerevini、MIT）: `addons/AsepriteWizard/`（`261127-far-tower` から写した）
 - Godot AI 4.4.2（MIT）: `addons/godot_ai/`
 
+## 字体
+- PixelMplus12-Regular（itouhiro、M+ FONTS PROJECT。https://github.com/itouhiro/PixelMplus 。M+ FONT LICENSE: 使用・複製・改変・再配布・商用すべて可）: `assets/fonts/`（`261022-antique-shop` から写した。全文は `LICENSE_PixelMplus.txt`）。Web 版では Windows の字体が使えないため、2026-11-29 に MS Gothic から替えた
+
 ## 絵（全部このプロジェクトで作った物。他人の素材ではない）
 - 小物・村・子ども: `art_src/props.px.js` を claude-pxl（`_tools/claude-pxl`、MIT）で描き、`tools/px_to_aseprite.py` で `sprites/` の `.aseprite` にした。色は共通パレット `tools/palette/`
 - 背景（空・山・丘）: `tools/px_to_aseprite.py` の中で手続きで描いた

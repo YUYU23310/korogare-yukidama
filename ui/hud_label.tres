@@ -1,13 +1,9 @@
 [gd_resource type="LabelSettings" format=3 uid="uid://c5fw6v5daxh7w"]
 
-[sub_resource type="SystemFont" id="SystemFont_menn3"]
-font_names = PackedStringArray("MS Gothic", "Yu Gothic UI", "Meiryo")
-antialiasing = 0
-hinting = 0
-subpixel_positioning = 0
+[ext_resource type="FontFile" path="res://assets/fonts/PixelMplus12-Regular.ttf" id="1_font"]
 
 [resource]
-font = SubResource("SystemFont_menn3")
+font = ExtResource("1_font")
 font_size = 12
 font_color = Color(1, 0.98, 0.92, 1)
 shadow_size = 0
