@@ -37,7 +37,7 @@
 - 文字: `ui/hud_label.tres`（`261127-far-tower` から写した。MS Gothic 12px）
 
 ## 音
-- BGM `assets/bgm/snowball_bgm.ogg`（Stable Audio 3 の v1、139 BPM の 32 小節でループ）と効果音 6 つ（rFXGen）は**仮**。ユーザーが試聴ページ（`snowball-listen`、`_previews/261129-snowball-down/listen/`）で選ぶ。出どころとシードは `CREDITS.md`
+- BGM `assets/bgm/snowball_bgm.ogg`（Stable Audio 3 の v1、139 BPM の 32 小節でループ）と効果音 6 つ（rFXGen）は、2026-11-29 にユーザーが**すべて採用**と決めた（試聴ページ `snowball-listen`、`_previews/261129-snowball-down/listen/` で聴いて）。出どころとシードは `CREDITS.md`
 - 音量は `main.tscn` の `Audio` の下。`tools/audio_check.py --bgm ... --gain "bgm=-10,jump=-4,smash=-6,bonk=-4,collect=-8,absorb=-10,goal=-12"` で、BGM より 7.5〜11 LU 大きく、ほかの効果音と ±2 LU 以内（2026-11-29）
 
 ## ファイル操作と Godot AI（MCP）の使い分け

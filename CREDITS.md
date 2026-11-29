@@ -11,7 +11,7 @@
 - 生成 AI の画像モデルは使っていない
 
 ## 音（2026-11-29）
-- BGM `assets/bgm/snowball_bgm.ogg`: Stable Audio 3（audio-studio、ローカル。Stability AI Community License。年間売上 100 万ドル未満なら生成物の商用利用可）。music、140 BPM 指定、64 秒、steps 8・cfg 1。3 候補（シード 848252211・848252212・848252213）のうち **v1（シード 848252211）を仮で採用**。0〜55.252 秒（139 BPM の 32 小節）で切り、-16 LUFS・60 ms のつなぎでループにした
+- BGM `assets/bgm/snowball_bgm.ogg`: Stable Audio 3（audio-studio、ローカル。Stability AI Community License。年間売上 100 万ドル未満なら生成物の商用利用可）。music、140 BPM 指定、64 秒、steps 8・cfg 1。3 候補（シード 848252211・848252212・848252213）のうち **v1（シード 848252211）を採用**（2026-11-29、ユーザーが決めた）。0〜55.252 秒（139 BPM の 32 小節）で切り、-16 LUFS・60 ms のつなぎでループにした
   - プロンプト: "Cheerful wintry chiptune-flavored adventure track with bright glockenspiel melody, plucked pizzicato strings, warm square-wave bass and light sleigh bells over a bouncy brisk drum groove, playful and energetic like racing down a snowy hill."
-- 効果音 `assets/sfx/`: rFXGen（`tools/rfx_make.py`、モデルなしの合成）。仮で採用: jump = jump_s1、smash = explosion_s3、bonk = hit_s1、collect = coin_s3、absorb = powerup_s1、goal = powerup_s2（モノラル、ピーク -1 dBFS の OGG）
+- 効果音 `assets/sfx/`: rFXGen（`tools/rfx_make.py`、モデルなしの合成）。採用（2026-11-29、ユーザーが今入っている音をすべて採用と決めた）: jump = jump_s1、smash = explosion_s3、bonk = hit_s1、collect = coin_s3、absorb = powerup_s1、goal = powerup_s2（モノラル、ピーク -1 dBFS の OGG）
 - 候補はルートの `BGM/snowball-down/`・`SFX/snowball-down/`（Git の対象外）。試聴ページは `_previews/261129-snowball-down/listen/`（`.claude/launch.json` の `snowball-listen`）
