@@ -5,7 +5,7 @@
 
 [node name="Coal" type="Node2D"]
 script = ExtResource("1_script")
-kind = 4
+kind = 3
 item = "coal"
 points = 100
 inset = -2.0

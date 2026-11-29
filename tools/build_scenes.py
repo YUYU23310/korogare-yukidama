@@ -13,7 +13,7 @@ from pathlib import Path
 PROJ = Path(__file__).resolve().parent.parent
 
 # --- 障害物の種類 ------------------------------------------------------------
-# name: (sprite, kind, props)   kind: 0 SMASH / 1 ABSORB / 2 WALL / 3 BRIDGE / 4 ITEM
+# name: (sprite, kind, props)   kind: 0 SMASH / 1 ABSORB / 2 WALL / 3 ITEM（丸太の橋は 2026-11-29 に廃止）
 WOOD = "Color(0.46, 0.33, 0.25, 1), Color(0.33, 0.22, 0.18, 1), Color(0.98, 0.92, 0.9, 1)"
 PINE = "Color(0.17, 0.33, 0.22, 1), Color(0.05, 0.21, 0.16, 1), Color(0.98, 0.92, 0.9, 1), Color(0.33, 0.22, 0.18, 1)"
 OBST = {
@@ -23,14 +23,13 @@ OBST = {
     "snowman": ("props/snowman", 1, {"area_delta": 70.0, "points": 30}),
     "drift": ("props/drift", 1, {"area_delta": 40.0, "points": 5, "sink": 2.0}),
     "rock": ("props/rock", 2, {"inset": 3.0, "sink": 2.0}),
-    "log_bridge": ("props/log_bridge", 3, {"beam_rows": 10, "sink": 0.0}),
-    "coal": ("items/coal", 4, {"item": '"coal"', "points": 100, "inset": -2.0, "float_height": 4.0}),
-    "carrot": ("items/carrot", 4, {"item": '"carrot"', "points": 100, "inset": -2.0, "float_height": 4.0}),
-    "bucket": ("items/bucket", 4, {"item": '"bucket"', "points": 100, "inset": -2.0, "float_height": 4.0}),
+    "coal": ("items/coal", 3, {"item": '"coal"', "points": 100, "inset": -2.0, "float_height": 4.0}),
+    "carrot": ("items/carrot", 3, {"item": '"carrot"', "points": 100, "inset": -2.0, "float_height": 4.0}),
+    "bucket": ("items/bucket", 3, {"item": '"bucket"', "points": 100, "inset": -2.0, "float_height": 4.0}),
 }
 SIZES = {  # 絵の大きさ（art_src/out/sprites と同じ）
     "props/fence": (16, 13), "props/pine_small": (14, 24), "props/pine_big": (24, 44), "props/snowman": (14, 22),
-    "props/drift": (24, 8), "props/rock": (20, 14), "props/log_bridge": (44, 32), "items/coal": (3, 3),
+    "props/drift": (24, 8), "props/rock": (20, 14), "items/coal": (3, 3),
     "items/carrot": (7, 2), "items/bucket": (7, 4), "props/goal_flag": (16, 32), "village/house_a": (48, 40),
     "village/house_b": (40, 36),
 }
@@ -106,7 +105,7 @@ PLACE = [  # (x, 種類, {上書き})
     (1900, "fence", {}), (1960, "fence", {}), (2020, "fence", {}), (2080, "fence", {}), (2190, "rock", {}),
     (2350, "snowman", {}), (2460, "pine_small", {}), (2720, "pine_small", {}), (2820, "drift", {}),
     (2960, "rock", {}), (3060, "fence", {}),
-    (3460, "log_bridge", {}), (3482, "carrot", {"float_height": 3.0}), (3640, "log_bridge", {}),
+    (3482, "carrot", {"float_height": 3.0}),
     (3820, "snowman", {}), (3920, "snowman", {}), (4060, "fence", {}), (4160, "pine_small", {}), (4270, "rock", {}),
     (4660, "pine_big", {}), (4820, "pine_big", {}),
     (5160, "rock", {}), (5260, "snowman", {}), (5400, "pine_small", {}), (5450, "pine_small", {}), (5560, "fence", {}),
@@ -114,11 +113,10 @@ PLACE = [  # (x, 種類, {上書き})
     (6360, "fence", {}), (6520, "pine_big", {}), (6660, "snowman", {}), (6760, "rock", {}),
     (6900, "fence", {}), (7060, "coal", {"float_height": 3.0}), (7130, "pine_small", {}),
 ]
-ZONES = [(1600, 1, 120), (1780, 2, 470), (3050, 1, 330), (4960, 1, 110), (6080, 2, 330), (3380, 2, 320)]  # (x, 1 土 / 2 氷, 幅)
+ZONES = [(1600, 1, 120), (1780, 2, 470), (3150, 1, 180), (4960, 1, 110), (6080, 2, 330)]  # (x, 1 土 / 2 氷, 幅)
 SIGNS = [
     (330, "雪の上を ころがると\n大きくなる"), (690, "岩は ジャンプで よけよう"),
-    (1540, "土の上では 小さくなる\n（ジャンプで とびこせる）"), (1780, "氷は よくすべる"),
-    (3000, "橋を くぐれるのは\n直径 100cm まで！"), (4330, "大きければ 大木も なぎたおせる"),
+    (1540, "土の上では 小さくなる\n（ジャンプで とびこせる）"), (1780, "氷は よくすべる"), (4330, "大きければ 大木も なぎたおせる"),
     (5630, "大斜面！"), (7300, "ふもとの村"),
 ]
 GOAL_X = 7400

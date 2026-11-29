@@ -2,8 +2,8 @@
 class_name Snowball
 extends Node2D
 ## 転がる雪玉。大きさは面積（半径の 2 乗）で持つ。
-## 雪の上を転がると面積が増え、土の上で減る。空中と氷の上では変わらない。
-## 大きいほど速く走れて物をこわせるが、跳ぶ高さは低くなり、低い橋をくぐれない。
+## 地面を転がるだけで面積が少しずつ増える（雪でも氷でも。2026-11-29 ユーザーの指示）。土の上では減る。空中では変わらない。
+## 大きいほど速く走れて物をこわせるが、跳ぶ高さは低くなる。
 ## 絵は半径ごとに作った円の画像（左上から光、右下に影）と、転がりに合わせて回る雪のかたまり・くっついた物。
 
 signal smashed(ob: Obstacle)
@@ -23,7 +23,7 @@ const MAX_R := 32.0
 		start_radius = v
 		area = v * v
 		queue_redraw()
-@export var grow_snow := 0.085  ## 雪の上で 1 ドット転がるごとに増える面積
+@export var grow_roll := 0.11  ## 雪・氷の上で 1 ドット転がるごとに増える面積
 @export var shrink_dirt := 0.55  ## 土の上で 1 ドット転がるごとに減る面積
 @export var dirt_floor_r := 6.0  ## 土の上ではこの半径より小さくならない（土を転がり切っても とけない）
 @export var push_accel := 70.0  ## → を押したときの加速
@@ -138,8 +138,8 @@ func _move(delta: float) -> void:
 
 	# 大きさ（地面の上だけ）
 	if on_ground and controlled:
-		if kind == SurfaceZone.Kind.SNOW:
-			set_area(area + grow_snow * absf(dx))
+		if kind != SurfaceZone.Kind.DIRT:
+			set_area(area + grow_roll * absf(dx))
 		elif kind == SurfaceZone.Kind.DIRT and area > dirt_floor_r * dirt_floor_r:
 			set_area(maxf(area - shrink_dirt * absf(dx), dirt_floor_r * dirt_floor_r))
 

@@ -64,7 +64,7 @@ animation/round_fps=false
 # 小物 → sprites/ の下のフォルダ
 PROPS = {
     "fence": "props", "rock": "props", "pine_small": "props", "pine_big": "props", "snowman": "props",
-    "drift": "props", "log_bridge": "props", "goal_flag": "props", "house_a": "village", "house_b": "village",
+    "drift": "props", "goal_flag": "props", "house_a": "village", "house_b": "village",
     "coal": "items", "carrot": "items", "bucket": "items",
 }
 ANIMS = {"kid_blue": "village", "kid_green": "village"}

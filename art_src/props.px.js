@@ -98,17 +98,6 @@ sprite("bucket", `
   .qQQqq.
   .DqqqD.`)
 
-// 低い丸太の橋（大きな玉はくぐれない。すき間の高さは 22 ドット）
-sprite("log_bridge", { w: 44, h: 32 },
-  rect(2, 6, 4, 26, "T"), rect(3, 6, 2, 26, "o"),
-  rect(38, 6, 4, 26, "T"), rect(39, 6, 2, 26, "o"),
-  rect(0, 3, 44, 7, "o"), hline(0, 3, 44, "O"), rect(0, 8, 44, 2, "T"),
-  hline(6, 5, 7, "T"), hline(20, 6, 9, "T"), hline(31, 5, 6, "T"),
-  ellipse(1, 6, 1, 3, "p"), ellipse(42, 6, 1, 3, "p"),
-  rect(0, 0, 44, 3, "w"), hline(3, 3, 10, "w"), hline(25, 3, 12, "w"),
-  px(10, 2, "s"), px(30, 2, "s"), px(36, 1, "s"),
-)
-
 // ゴールの旗
 sprite("goal_flag", { w: 16, h: 32 },
   rect(1, 0, 2, 32, "O"), rect(2, 0, 1, 32, "T"),

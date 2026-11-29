@@ -4,7 +4,7 @@ extends SceneTree
 ## 自動操縦（smoke と同じ: → を押し続け、こわせない物の手前で跳ぶ）で走り、決めたフレームと結果の画面を撮る。
 ## 粒の飛び方に乱数を使うので、visual_diff の基準はまだ作っていない
 
-const SHOTS := {30: "start", 240: "early", 700: "ice", 1260: "bridge", 1700: "bigtree", 2250: "slope"}
+const SHOTS := {30: "start", 240: "early", 700: "ice", 1260: "carrot", 1700: "bigtree", 2250: "slope"}
 
 var main: Node
 var frame := 0
@@ -32,8 +32,7 @@ func _autopilot(b: Snowball) -> Dictionary:
 		var dx := ob.hit_rect().position.x - (b.global_position.x + b.radius)
 		if dx < -4.0 or dx > ahead:
 			continue
-		if ob.kind == Obstacle.Kind.WALL or (ob.kind == Obstacle.Kind.SMASH and b.radius < ob.need) \
-				or (ob.kind == Obstacle.Kind.BRIDGE and b.radius > 10.5):
+		if ob.kind == Obstacle.Kind.WALL or (ob.kind == Obstacle.Kind.SMASH and b.radius < ob.need):
 			jump = true
 	if b.on_ground and b._jump_held:
 		jump = false

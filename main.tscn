@@ -18,7 +18,6 @@
 [ext_resource type="PackedScene" path="res://scenes/obstacles/rock.tscn" id="16_r"]
 [ext_resource type="PackedScene" path="res://scenes/obstacles/pine_small.tscn" id="17_r"]
 [ext_resource type="PackedScene" path="res://scenes/obstacles/coal.tscn" id="18_r"]
-[ext_resource type="PackedScene" path="res://scenes/obstacles/log_bridge.tscn" id="19_r"]
 [ext_resource type="PackedScene" path="res://scenes/obstacles/carrot.tscn" id="20_r"]
 [ext_resource type="PackedScene" path="res://scenes/obstacles/pine_big.tscn" id="21_r"]
 [ext_resource type="PackedScene" path="res://scenes/obstacles/bucket.tscn" id="22_r"]
@@ -99,9 +98,9 @@ kind = 2
 width = 470.0
 
 [node name="Dirt3" type="Node2D" parent="World/Ground/Zones" unique_id=669955350]
-position = Vector2(3050, 692)
+position = Vector2(3150, 717)
 script = ExtResource("7_r")
-width = 330.0
+width = 180.0
 
 [node name="Dirt4" type="Node2D" parent="World/Ground/Zones" unique_id=443956438]
 position = Vector2(4960, 1128)
@@ -113,12 +112,6 @@ position = Vector2(6080, 1422)
 script = ExtResource("7_r")
 kind = 2
 width = 330.0
-
-[node name="Ice6" type="Node2D" parent="World/Ground/Zones" unique_id=204936313]
-position = Vector2(3380, 774)
-script = ExtResource("7_r")
-kind = 2
-width = 320.0
 
 [node name="Signs" type="Node2D" parent="World" unique_id=938740380]
 
@@ -154,15 +147,6 @@ offset_top = 317.0
 offset_right = 1940.0
 offset_bottom = 347.0
 text = "氷は よくすべる"
-label_settings = ExtResource("1_r")
-
-[node name="Sign5" type="Label" parent="World/Signs" unique_id=1663461368]
-offset_left = 3000.0
-offset_top = 610.0
-offset_right = 3160.0
-offset_bottom = 640.0
-text = "橋を くぐれるのは
-直径 100cm まで！"
 label_settings = ExtResource("1_r")
 
 [node name="Sign6" type="Label" parent="World/Signs" unique_id=1932144822]
@@ -321,17 +305,9 @@ debris = PackedColorArray()
 [node name="Fence8" parent="World/Obstacles" unique_id=821228332 instance=ExtResource("15_r")]
 position = Vector2(3060, 696)
 
-[node name="LogBridge1" parent="World/Obstacles" unique_id=533514438 instance=ExtResource("19_r")]
-position = Vector2(3460, 782)
-debris = PackedColorArray()
-
 [node name="Carrot1" parent="World/Obstacles" unique_id=1176953469 instance=ExtResource("20_r")]
 position = Vector2(3482, 782)
 float_height = 3.0
-debris = PackedColorArray()
-
-[node name="LogBridge2" parent="World/Obstacles" unique_id=571993510 instance=ExtResource("19_r")]
-position = Vector2(3640, 793)
 debris = PackedColorArray()
 
 [node name="Snowman3" parent="World/Obstacles" unique_id=1504975731 instance=ExtResource("14_r")]
@@ -425,6 +401,7 @@ position = Vector2(7580, 1770)
 [node name="Snowball" type="Node2D" parent="World" unique_id=852963588]
 position = Vector2(40, -6)
 script = ExtResource("23_r")
+dirt_floor_r = null
 
 [node name="Head" type="Node2D" parent="World" unique_id=2053417270]
 visible = false

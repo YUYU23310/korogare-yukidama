@@ -6,9 +6,9 @@ enum State { READY, PLAY, FINISH, RESULT, FAILED }
 
 const CM_PER_PX := 5.0  ## 半径 1 ドット = 直径 10cm として見せる
 
-@export var rank_s := 1500
-@export var rank_a := 1100
-@export var rank_b := 700
+@export var rank_s := 1900
+@export var rank_a := 1400
+@export var rank_b := 900
 @export var result_delay := 1.2  ## 頭が乗ってから結果を出すまで（秒）
 
 var state := State.READY
