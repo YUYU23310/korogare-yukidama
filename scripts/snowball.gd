@@ -25,6 +25,7 @@ const MAX_R := 32.0
 		queue_redraw()
 @export var grow_snow := 0.085  ## 雪の上で 1 ドット転がるごとに増える面積
 @export var shrink_dirt := 0.55  ## 土の上で 1 ドット転がるごとに減る面積
+@export var dirt_floor_r := 6.0  ## 土の上ではこの半径より小さくならない（土を転がり切っても とけない）
 @export var push_accel := 70.0  ## → を押したときの加速
 @export var brake_accel := 170.0  ## ← を押したときの減速
 @export var jump_base := 236.0  ## 跳ぶ初速（半径 0 のとき）
@@ -139,8 +140,8 @@ func _move(delta: float) -> void:
 	if on_ground and controlled:
 		if kind == SurfaceZone.Kind.SNOW:
 			set_area(area + grow_snow * absf(dx))
-		elif kind == SurfaceZone.Kind.DIRT:
-			set_area(area - shrink_dirt * absf(dx))
+		elif kind == SurfaceZone.Kind.DIRT and area > dirt_floor_r * dirt_floor_r:
+			set_area(maxf(area - shrink_dirt * absf(dx), dirt_floor_r * dirt_floor_r))
 
 	# 縦の動き: 地面に着いていれば坂に沿う。坂が急に下がると空中へ飛び出す
 	var floor_y := g.height_at(position.x) - radius

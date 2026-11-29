@@ -138,10 +138,10 @@ func _units() -> void:
 	main.start()
 	b.auto_input = {"right": false, "left": false, "jump": false}
 
-	# 土で縮む・氷で変わらない（区間の真ん中に置いて 20 フレーム）
+	# 土で縮む・氷で変わらない（区間の頭に置いて 20 フレーム）
 	for z in main.get_node("World/Ground/Zones").get_children():
 		var zone := z as SurfaceZone
-		_place(b, g, zone.position.x + 10.0, 14.0)
+		_place(b, g, zone.position.x + 10.0, 14.0 if zone.kind == SurfaceZone.Kind.DIRT else 8.0)  # 氷 6 は橋の下なので小さい玉で
 		b.vel.x = 120.0
 		var a0 := b.area
 		for i in 20:
@@ -184,6 +184,28 @@ func _units() -> void:
 	for i in 40:
 		b._physics_process(1.0 / 60.0)
 	check(not got_bonk[0] and b.global_position.x > bridge.global_position.x + 20.0, "半径 9 で丸太の橋をくぐれない")
+
+	# 橋の手前の土を転がり切れば、大きい玉でも 2 つの橋をくぐれる（跳ばない・→ を押し続ける）
+	var dirt := main.get_node("World/Ground/Zones/Dirt3") as SurfaceZone
+	var bridge2 := main.get_node("World/Obstacles/LogBridge2") as Obstacle
+	for start_r in [17.0, 12.0, 8.0]:
+		got_bonk[0] = false
+		bridge.done = false
+		bridge2.done = false
+		_place(b, g, dirt.position.x - 10.0, start_r)
+		b.vel.x = 160.0
+		b.auto_input = {"right": true, "left": false, "jump": false}
+		var min_r := 99.0
+		for i in 400:
+			b._physics_process(1.0 / 60.0)
+			min_r = minf(min_r, b.radius)
+			if b.global_position.x > bridge2.global_position.x + 40.0:
+				break
+		check(not got_bonk[0] and b.global_position.x > bridge2.global_position.x + 40.0,
+			"半径 %d で橋の手前の土を転がり切っても、橋をくぐれない（x %d、半径 %.1f）" % [start_r, b.global_position.x, b.radius])
+		check(min_r >= b.dirt_floor_r - 0.01 or start_r < b.dirt_floor_r, "土の上で半径 %.1f まで縮んだ（下限 %.1f）" % [min_r, b.dirt_floor_r])
+		log_lines.append("  橋の前の土: 半径 %d → 橋の先で %.1f（いちばん小さく %.1f）" % [start_r, b.radius, min_r])
+	b.auto_input = {"right": false, "left": false, "jump": false}
 
 	# 縮みすぎると とける
 	var rock := main.get_node("World/Obstacles/Rock1") as Obstacle

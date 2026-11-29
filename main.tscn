@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://id6hljf5ohup"]
+[gd_scene format=3 uid="uid://cdfic3rhxmc2o"]
 
-[ext_resource type="LabelSettings" path="res://ui/hud_label.tres" id="1_r"]
+[ext_resource type="LabelSettings" uid="uid://c5fw6v5daxh7w" path="res://ui/hud_label.tres" id="1_r"]
 [ext_resource type="Script" uid="uid://t2d7anag5nfp" path="res://scripts/game.gd" id="2_r"]
 [ext_resource type="Texture2D" uid="uid://dllxxu3a2r6i1" path="res://sprites/bg/sky.aseprite" id="3_r"]
 [ext_resource type="Texture2D" uid="uid://bjwj30in2qx1y" path="res://sprites/bg/mountains.aseprite" id="4_r"]
@@ -99,9 +99,9 @@ kind = 2
 width = 470.0
 
 [node name="Dirt3" type="Node2D" parent="World/Ground/Zones" unique_id=669955350]
-position = Vector2(3150, 717)
+position = Vector2(3050, 692)
 script = ExtResource("7_r")
-width = 180.0
+width = 330.0
 
 [node name="Dirt4" type="Node2D" parent="World/Ground/Zones" unique_id=443956438]
 position = Vector2(4960, 1128)
@@ -114,13 +114,19 @@ script = ExtResource("7_r")
 kind = 2
 width = 330.0
 
+[node name="Ice6" type="Node2D" parent="World/Ground/Zones" unique_id=204936313]
+position = Vector2(3380, 774)
+script = ExtResource("7_r")
+kind = 2
+width = 320.0
+
 [node name="Signs" type="Node2D" parent="World" unique_id=938740380]
 
 [node name="Sign1" type="Label" parent="World/Signs" unique_id=1063672082]
-offset_left = 150.0
-offset_top = -68.0
-offset_right = 310.0
-offset_bottom = -38.0
+offset_left = 330.0
+offset_top = -29.0
+offset_right = 490.0
+offset_bottom = 1.0
 text = "雪の上を ころがると
 大きくなる"
 label_settings = ExtResource("1_r")
@@ -151,11 +157,12 @@ text = "氷は よくすべる"
 label_settings = ExtResource("1_r")
 
 [node name="Sign5" type="Label" parent="World/Signs" unique_id=1663461368]
-offset_left = 3080.0
-offset_top = 630.0
-offset_right = 3240.0
-offset_bottom = 660.0
-text = "大きいと 橋を くぐれない！"
+offset_left = 3000.0
+offset_top = 610.0
+offset_right = 3160.0
+offset_bottom = 640.0
+text = "橋を くぐれるのは
+直径 100cm まで！"
 label_settings = ExtResource("1_r")
 
 [node name="Sign6" type="Label" parent="World/Signs" unique_id=1932144822]
